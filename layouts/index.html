@@ -1,0 +1,12 @@
+{{ define "main" }}
+{{ $posts := where .Site.RegularPages "Type" "post" }}
+{{ $featured := where $posts "Params.categories" "intersect" (slice "Featured" "featured") }}
+{{ $pager := .Paginate $posts }}
+{{ if and (eq $pager.PageNumber 1) (gt (len $featured) 0) }}
+<section class="features wrap" aria-labelledby="featured-title"><h1 class="section-label" id="featured-title">Featured writing</h1>
+{{ range first 1 $featured }}{{ partial "feature.html" (dict "page" . "lead" true) }}{{ end }}
+{{ if gt (len $featured) 1 }}<div class="feature-list">{{ range first 3 (after 1 $featured) }}{{ partial "feature.html" (dict "page" . "lead" false) }}{{ end }}</div>{{ end }}
+{{ if gt (len $featured) 4 }}<details class="feature-archive"><summary>More featured writing</summary><div class="feature-list">{{ range after 4 $featured }}{{ partial "feature.html" (dict "page" . "lead" false) }}{{ end }}</div></details>{{ end }}
+</section>{{ end }}
+<section class="reading-stream wrap h-feed" aria-labelledby="latest-title"><h2 class="stream-title" id="latest-title">Latest writing</h2>{{ range $pager.Pages }}{{ partial "entry.html" . }}{{ else }}<p class="empty-state">There’s nothing here yet. New writing will appear here.</p>{{ end }}{{ partial "pagination.html" $pager }}</section>
+{{ end }}

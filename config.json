@@ -108,6 +108,8 @@
   "enableRobotsTXT": true,
   "pluralizeListTitles": false,
   "params": {
-    "stilllight_tagline": "Personal Writings of James McCullough"
-  }
+    "stilllight_tagline": "Personal Writings of James McCullough",
+    "stilllight_title": "micro Four Sides"
+  },
+  "title": "micro Four Sides"
 }

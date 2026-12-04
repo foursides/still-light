@@ -13,7 +13,7 @@ Still Light keeps the original self-hosted **Syne** display face, **Outfit** bod
 
 These steps follow Micro.blog’s [custom theme documentation](https://help.micro.blog/t/custom-themes/59). Micro.blog’s custom-theme clone skips binary files, so the CSS embeds the two exact WOFF2 fonts as text data URLs. The standalone font files remain in the repository for source attribution and local use; the installed design does not depend on their being copied. Preview before switching a live site. No Ghost templates, membership scripts, or Ghost installation are needed.
 
-Micro.blog supplies your blog title, posts, menu, domain, author, and feed settings. Existing navigation pages appear in the menu. Archive and Photos links are included automatically. The Subscribe buttons open your RSS feed.
+The displayed blog name is **micro Four Sides**, set by `params.stilllight_title`; edit or remove that setting to use another name. Micro.blog supplies your posts, menu, domain, author, and feed settings. Existing navigation pages appear in the menu. Archive and Photos links are included automatically. The Subscribe buttons open your native Micro.blog Subscribe page when a page with the `/subscribe/` path exists. Micro.blog creates this page when email newsletters are enabled. Otherwise, both buttons link to https://foursides.ca/. RSS remains a separate footer link.
 
 ## Home page and appearance
 

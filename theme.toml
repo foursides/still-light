@@ -1,0 +1,8 @@
+name = "Still Light"
+license = "MIT"
+licenselink = "https://github.com/foursides/still-light/blob/master/LICENSE"
+description = "An editorial Micro.blog theme with Syne and Outfit typography, cream paper, navy ink, and gold accents."
+min_version = "0.91.0"
+[author]
+  name = "James McCullough"
+  homepage = "https://foursides.ca/"

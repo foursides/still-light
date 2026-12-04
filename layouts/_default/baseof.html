@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ if not .IsHome }}{{ with .Title }}{{ . }} · {{ end }}{{ end }}{{ .Site.Title }}</title>
+<title>{{ if not .IsHome }}{{ with .Title }}{{ . }} · {{ end }}{{ end }}{{ partial "site-name.html" . }}</title>
 {{ with .Site.Params.description }}<meta name="description" content="{{ . | plainify }}">{{ end }}
 <script>try{var a=localStorage.getItem('stilllight-appearance');if(a==='light'||a==='dark')document.documentElement.dataset.appearance=a}catch(e){}</script>
 <link rel="stylesheet" href="{{ "assets/css/stilllight.css" | relURL }}">

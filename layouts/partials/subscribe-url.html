@@ -1,0 +1,5 @@
+{{- $url := "https://foursides.ca/" -}}
+{{- with .Site.GetPage "/subscribe" -}}
+  {{- $url = .RelPermalink -}}
+{{- end -}}
+{{- return $url -}}

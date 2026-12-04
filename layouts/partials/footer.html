@@ -1,4 +1,4 @@
 <footer class="colophon wrap">
-<div class="email-invite"><h2>Read {{ .Site.Title }} in your feed reader.</h2><a class="subscribe-action" href="{{ "feed.xml" | relURL }}">Subscribe <span aria-hidden="true">↗</span></a></div>
-<div class="footer-line"><span>{{ .Site.Title }} © {{ now.Format "2006" }}</span><ul><li><a href="{{ "feed.xml" | relURL }}">RSS</a></li>{{ with .Site.Params.author.username }}<li><a href="https://micro.blog/{{ . }}" rel="me">Micro.blog</a></li>{{ end }}</ul></div>
+<div class="email-invite"><h2>Read {{ if eq (partial "subscribe-url.html" .) "https://foursides.ca/" }}Four Sides{{ else }}{{ partial "site-name.html" . }}{{ end }} by email.</h2><a class="subscribe-action" href="{{ partial "subscribe-url.html" . }}">Subscribe <span aria-hidden="true">↗</span></a></div>
+<div class="footer-line"><span>{{ partial "site-name.html" . }} © {{ now.Format "2006" }}</span><ul><li><a href="{{ "feed.xml" | relURL }}">RSS</a></li>{{ with .Site.Params.author.username }}<li><a href="https://micro.blog/{{ . }}" rel="me">Micro.blog</a></li>{{ end }}</ul></div>
 </footer>

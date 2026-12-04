@@ -1,7 +1,7 @@
 <header class="masthead wrap">
-<a class="identity" href="{{ .Site.BaseURL }}"><span class="identity-type"><strong>{{ .Site.Title }}</strong>{{ with .Site.Params.stilllight_tagline }}<small>{{ . }}</small>{{ end }}</span></a>
+<a class="identity" href="{{ .Site.BaseURL }}"><span class="identity-type"><strong>{{ partial "site-name.html" . }}</strong>{{ with .Site.Params.stilllight_tagline }}<small>{{ . }}</small>{{ end }}</span></a>
 <div class="reader-tools">
-<a class="subscribe-action" href="{{ "feed.xml" | relURL }}">Subscribe <span aria-hidden="true">↗</span></a>
+<a class="subscribe-action" href="{{ partial "subscribe-url.html" . }}">Subscribe <span aria-hidden="true">↗</span></a>
 <details class="reader-menu"><summary aria-label="Navigation and appearance"><span class="menu-symbol" aria-hidden="true"></span></summary>
 <div class="menu-panel"><nav aria-label="Main navigation"><ul>
 <li><a href="{{ .Site.BaseURL }}">Home</a></li>

@@ -1,10 +1,22 @@
 <!DOCTYPE html>
-<html>
-    {{ partial "head.html" . }}
-    <body>
-        {{ partial "header.html" . }}
-        {{ block "main" . }}{{ end }}
-        {{ partial "footer.html" . }}
-		{{ partial "custom_footer.html" . }}
-    </body>
+<html lang="{{ .Site.LanguageCode | default "en" }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if not .IsHome }}{{ with .Title }}{{ . }} · {{ end }}{{ end }}{{ .Site.Title }}</title>
+{{ with .Site.Params.description }}<meta name="description" content="{{ . | plainify }}">{{ end }}
+<script>try{var a=localStorage.getItem('stilllight-appearance');if(a==='light'||a==='dark')document.documentElement.dataset.appearance=a}catch(e){}</script>
+<link rel="stylesheet" href="{{ "assets/css/stilllight.css" | relURL }}">
+<link rel="stylesheet" href="{{ "assets/css/microblog.css" | relURL }}">
+{{ partial "head.html" . }}
+</head>
+<body class="stilllight">
+<a class="skip-link" href="#main">Skip to content</a>
+{{ partial "header.html" . }}
+<main id="main" tabindex="-1">{{ block "main" . }}{{ end }}</main>
+{{ partial "footer.html" . }}
+<script src="{{ "assets/js/stilllight.js" | relURL }}" defer></script>
+{{ range .Site.Params.plugins_js }}<script src="{{ . }}" defer></script>{{ end }}
+{{ partial "custom_footer.html" . }}
+</body>
 </html>

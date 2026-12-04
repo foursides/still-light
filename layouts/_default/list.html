@@ -1,0 +1,1 @@
+{{ define "main" }}<section class="wrap h-feed"><header class="archive-header"><h1>{{ .Title }}</h1>{{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}</header>{{ $pager := .Paginate .Pages }}{{ range $pager.Pages }}{{ partial "entry.html" . }}{{ else }}<p>No posts yet.</p>{{ end }}{{ partial "pagination.html" $pager }}</section>{{ end }}

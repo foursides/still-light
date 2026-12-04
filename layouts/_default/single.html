@@ -1,0 +1,9 @@
+{{ define "main" }}
+<article class="wrap h-entry{{ if not .Title }} note-detail{{ end }}">
+<header class="article-header">{{ if eq .Type "post" }}<p class="meta">{{ partial "date.html" . }}</p>{{ end }}{{ with .Title }}<h1 class="p-name">{{ . }}</h1>{{ end }}</header>
+<div class="article-content post-body prose e-content">{{ .Content }}</div>
+{{ with .Site.Params.author.name }}<span class="p-author h-card visually-hidden">{{ . }}</span>{{ end }}
+{{ partial "microblog_syndication.html" . }}
+{{ if and (eq .Type "post") .Site.Params.include_conversation }}<div class="article-content conversation"><script src="https://micro.blog/conversation.js?url={{ .Permalink }}" async></script></div>{{ end }}
+</article>
+{{ end }}

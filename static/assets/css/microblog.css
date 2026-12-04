@@ -1,0 +1,25 @@
+/* Micro.blog-specific layout; the original Still Light stylesheet loads first. */
+html { scroll-padding-top: 1rem; }
+main { min-height: 45vh; }
+main:focus { outline: none; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.entry-body > .prose { margin-top: .8rem; }
+.entry-body > .prose p { color: var(--ink); }
+.prose :is(h2,h3,h4,h5,h6) { color: var(--heading); }
+.prose :is(h2,h3) { font-family: var(--body-font); font-weight: 600; }
+.prose :is(table) { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.prose :is(th,td) { padding: .5rem .8rem; border: 1px solid var(--line); }
+.prose :is(audio,video) { display: block; max-width: 100%; }
+.prose :is(ul,ol) { padding-left: 1.5em; }
+.prose iframe { max-width: 100%; }
+.note-detail .article-header { padding-bottom: 1rem; }
+.empty-state { padding-block: 2rem; }
+.archive-categories { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; border-bottom: 1px solid var(--line); padding-bottom: 1.5rem; }
+.archive-list { padding-top: 1rem; }
+.archive-entry { display: grid; grid-template-columns: 10rem minmax(0,1fr); gap: 1rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
+.archive-entry > div { min-width: 0; overflow-wrap: anywhere; }
+.archive-entry .p-name { font-size: 1.2rem; font-weight: 600; color: var(--heading); }
+.photos-grid-container { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+.photos-grid-container img { display: block; width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; }
+.conversation { margin-top: 3rem; }
+@media (max-width:38rem) { .archive-entry { grid-template-columns: 1fr; gap: .35rem; } .photos-grid-container { grid-template-columns: repeat(2,minmax(0,1fr)); } }

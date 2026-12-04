@@ -1,0 +1,13 @@
+<header class="masthead wrap">
+<a class="identity" href="{{ .Site.BaseURL }}"><span class="identity-type"><strong>{{ .Site.Title }}</strong>{{ with .Site.Params.stilllight_tagline }}<small>{{ . }}</small>{{ end }}</span></a>
+<div class="reader-tools">
+<a class="subscribe-action" href="{{ "feed.xml" | relURL }}">Subscribe <span aria-hidden="true">↗</span></a>
+<details class="reader-menu"><summary aria-label="Navigation and appearance"><span class="menu-symbol" aria-hidden="true"></span></summary>
+<div class="menu-panel"><nav aria-label="Main navigation"><ul>
+<li><a href="{{ .Site.BaseURL }}">Home</a></li>
+{{ range .Site.Menus.main }}<li><a href="{{ .URL | relURL }}">{{ .Name }}</a></li>{{ end }}
+<li><a href="{{ "archive/" | relURL }}">Archive</a></li>
+<li><a href="{{ "photos/" | relURL }}">Photos</a></li>
+</ul></nav><div class="menu-options"><label class="appearance-control" hidden>Appearance <select id="appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div></div>
+</details></div>
+</header>

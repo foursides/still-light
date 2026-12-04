@@ -1,0 +1,4 @@
+{{ $page := .page }}{{ $photo := $page.Params.featured_image }}{{ if not $photo }}{{ with $page.Params.photos }}{{ $photo = index . 0 }}{{ end }}{{ end }}
+<article class="{{ if .lead }}feature-lead{{ else }}feature-small{{ end }}">
+{{ with $photo }}<a class="feature-photo" href="{{ $page.Permalink }}" tabindex="-1" aria-hidden="true"><img src="{{ . }}" alt="" {{ if not $.lead }}loading="lazy"{{ end }}></a>{{ end }}
+<div class="feature-copy"><time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "January 2, 2006" }}</time><h2><a href="{{ $page.Permalink }}">{{ $page.Title | default "A note" }}</a></h2>{{ if .lead }}<p>{{ $page.Summary | plainify | htmlUnescape | truncate 210 }}</p>{{ end }}</div></article>

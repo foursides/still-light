@@ -1,0 +1,6 @@
+<article class="stream-entry h-entry{{ if not .Title }} note-entry{{ end }}">
+<div class="entry-meta">{{ partial "date.html" . }}{{ range .Params.categories }}<a href="{{ printf "categories/%s/" (. | urlize) | relURL }}">{{ . }}</a>{{ end }}</div>
+<div class="entry-body{{ if not .Title }} prose e-content{{ end }}">
+{{ if .Title }}<h3 class="p-name"><a href="{{ .Permalink }}">{{ .Title }}</a></h3><div class="prose e-content">{{ .Content }}</div>{{ else }}{{ .Content }}{{ end }}
+{{ partial "microblog_syndication.html" . }}
+</div></article>
